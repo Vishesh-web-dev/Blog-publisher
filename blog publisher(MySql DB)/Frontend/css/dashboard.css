@@ -1,0 +1,816 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+body{
+    display: flex;
+    flex-direction: row;
+}
+/* sidebar */
+.sidebar{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content:space-between;
+    width: 64px;
+    height: 100vh;
+    padding: 15px 0 20px 0;
+    border-right: 1px solid lightgray;
+    position: fixed;
+}
+.upperIcons{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.lowerIcons{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+}
+.subIcons{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+}
+.line{
+    width: 100%;
+    height: 1px;
+    background-color: lightgrey;
+}
+#logo,#dashboardIcon,#libraryIcon,#notificationIcon,#logOut{
+    cursor: pointer;
+}
+#logOut{
+    background: lightblue;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: max-content;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 4px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: calc(100% + 8px);
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 12px;
+}
+
+.tooltip .tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    margin-top: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent #333 transparent transparent;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+.bg-highlight{
+    background-color: #3333331a;
+    padding: 8.5px;
+    box-sizing: content-box;
+}
+.bg-highlight-lib{
+    background-color: #3333331a;
+    box-sizing: content-box;
+}
+
+/* no blog page */
+.noBlogPage{
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 64px;
+}
+.noPage{
+    display: flex;
+    flex-direction: row;
+    border: 1px solid lightgray;
+    align-items: center;
+    width: fit-content;
+    height: fit-content;
+    padding: 32px 32px 32px 64px;
+    border-radius: 8px;
+    border: 1px solid #E1E1E8;
+    gap: 40px;
+}
+.card{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.card-heading{
+    font-size: 28px;
+    font-weight: 590;
+    line-height: 32px;
+    letter-spacing: 0em;
+    text-align: left;
+    color: #111024;
+}
+.card-text{
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0em;
+    text-align: left;
+    color: #6C6B80;
+}
+.addBtns{
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    width: max-content;
+    height: max-content;
+    padding: 7px 20px 7px 20px !important;
+    gap: 8px;
+    background-color: #4F46E5;
+    color: white;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+}
+
+/* create edit blog page */
+.createEditBlog{
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    margin-left: 64px;
+}
+/*create edit blog header */
+#createEditBlogHeader{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 24px 32px 24px 32px;
+    gap: 16px;
+    border-bottom: 1px solid #E1E1E8;
+}
+#createEditBlogHeader>div{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+#createEditBlogHeader>div>div{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+    cursor: pointer;
+}
+#backToHomePage{
+    font-family: "Outfit";
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0em;
+    text-align: left;
+    color: #201F37;
+}
+#backToHomePage:hover{
+    text-decoration: underline;
+}
+#cancelBtn,#saveBtn,#publishBtn{
+    width: fit-content;
+    height: max-content;
+    padding: 7px 12px 7px 12px;
+    gap: 6px;
+    border-radius: 4px;   
+    border: 1px solid #D1D1DB;
+    background-color: #FFFFFF;
+    font-family: "Outfit";
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0em;
+    text-align: center;
+    cursor: pointer;
+}
+
+#saveBtn{
+    color: #FFFFFF;
+    border-bottom: 1px solid #E1E1E8;
+    background-color: #4F46E5;
+}
+#publishBtn{
+    color: #FFFFFF;
+    background-color: #059669;
+    border-bottom: 1px solid #E1E1E8;
+}
+#createEditBlogBody{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;  
+    height: 100%;
+}
+
+#blogForm{
+    flex: 0 0 70%;
+    padding: 24px 32px 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+#blogForm>div>label{
+    font-family: "Outfit";
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0em;
+    text-align: left;
+    color: #6C6B80;
+}
+#blogForm >div> .blogInput{
+    width: 100%;
+    padding: 8px 12px 8px 12px;
+    gap: 10px;
+    border-radius: 4px;   
+    border: 1px solid #D1D1DB;
+    background-color: #FFFFFF;
+    font-family: "Outfit";
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0em;
+    text-align: left;
+    margin-top: 5px;
+}
+/* ?? */
+#file{
+    width:fit-content;
+    padding: 6px 8px 6px 8px;
+    gap: 4px;
+    border-radius: 4px;   
+    border: 1px solid #D1D1DB;
+    background-color: #FFFFFF;
+}
+#configrations{
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  border-left: 1px solid #E1E1E8;
+}
+#config-heading{
+    border-bottom: 1px solid #E1E1E8;
+    /* width: Fill (376px) */
+    height: 48px;
+    padding: 24px 32px 24px 32px;
+    gap: 16px;
+    display: flex;
+    align-items: center;
+}
+#config-heading>div{
+    font-family: "Outfit";
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0em;
+    text-align: left;
+    color: #201F37;
+}
+#config-body{
+    padding: 24px 32px 24px 32px;
+}
+#config-body>input{
+    width: 100%;
+    padding: 8px 12px 8px 12px;
+    gap: 10px;
+    border-radius: 4px; 
+    border: 1px solid #D1D1DB;
+    background-color: #FFFFFF; 
+    margin-bottom: 20px;
+    margin-top: 5px;
+    font-family: "Outfit";
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0em;
+    text-align: left;
+    color: #201F37;
+}
+#config-body>label{
+    font-family: "Outfit";
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0em;
+    text-align: left;
+}
+.showAuthor{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+#showAuthorLabel{
+    font-family: "Outfit";
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0em;
+    text-align: left;
+    color: #201F37;
+}
+#showAuthorCheckBox{
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;   
+    border: 1px solid #D1D1DB;
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Modal content */
+.modal-content {
+    margin: 15% auto;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    box-shadow: 0px 14px 21px -1px #06193814;
+}
+
+/* Modal header */
+.modal-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 16px 0 16px;
+    color: #FFFFFF;
+    gap: 6px;
+
+    border-radius: 8px 8px 0px 0px;
+    background-color: #111024;
+}
+
+.modal-header-text {
+    font-family: "Outfit";
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: 0em;
+    text-align: left;
+}
+
+/* Close button */
+.close {
+    font-size: 2rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Modal body */
+.modal-body {
+    background-color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    gap: 18px;
+}
+
+.modal-body>div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-body>div>label {
+    font-family: "Outfit";
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0em;
+    text-align: left;
+    color: #6C6B80;
+}
+
+/* Date and time picker input */
+input[type="date"],
+input[type="time"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+
+    font-family: "Outfit";
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0em;
+    text-align: left;
+    color: #201F37;
+
+}
+
+/* Modal footer */
+.modal-footer {
+    background-color: #FFFFFF;
+    border-top: 1px solid #E1E1E8;
+    padding: 16px 24px 16px 16px;
+    gap: 16px;
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    border-radius: 0px 0px 8px 8px;
+}
+
+.btn {
+    width: fit-content;
+    height: max-content;
+    padding: 7px 12px 7px 12px;
+    gap: 6px;
+    border-radius: 4px;
+    border: 1px solid #D1D1DB;
+    background-color: #FFFFFF;
+    font-family: "Outfit";
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0em;
+    text-align: center;
+    cursor: pointer;
+    color: #FFFFFF;
+    background-color: #059669;
+    border-bottom: 1px solid #E1E1E8;
+}
+
+.model-cancelBtn {
+    background-color: #FFFFFF;
+    color: #201F37;
+}
+@media (max-width: 1300px) {
+  #blogForm{
+    flex: 1;
+  }
+  #createEditBlogBody{
+    justify-content: center;
+  }
+  #configrations{
+    justify-content: center;
+  }
+}
+
+@media (max-width: 930px) {
+  #createEditBlogHeader{
+    justify-content: center;
+  }
+  #createEditBlogHeader  div{
+        justify-content: center;
+    }
+}
+
+
+
+
+/* all blogs page */
+.allBlogsPage{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-left: 64px;
+}
+/* all blogs page header */
+#allBlogsPageHeader{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    height: fit-content;
+
+    padding: 24px 32px 24px 32px;
+    gap: 16px;
+    border-bottom: 1px solid #E1E1E8
+}
+#allBlogsPageHeader>div{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+.allBlogsPageHeaderText{
+    font-family: "Outfit";
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+    letter-spacing: 0em;
+    text-align: left;
+    color: #201F37;
+}
+.allBlogsPageHeaderSubText{
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 16px;
+    letter-spacing: 0px;
+    text-align: left;
+    color: #6C6B80;
+    margin-top: 5px;
+}
+
+/* all blogs page body */
+#allBlogsPageBody{
+    margin: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+#allBlogsPageBody>div{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.filter{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.search-container {
+    position: relative;
+    width: max-content; /* Adjust width as needed */
+}
+.dropdowns{
+    display: flex;
+    flex-direction: row;
+    gap: 60px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.dropdowns>div{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+}
+.dropdowns>div>div{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+}
+/* Style for the search input */
+.search-input {
+    width: calc(100% - 40px); /* Adjust width to account for icon */
+    padding: 10px 10px 10px 40px; /* Adjust padding to fit the icon */
+    font-size: 16px;
+    border: 1px solid #D1D1DB;
+    border-radius: 4px; /* Adjust border-radius as needed */
+    outline: none;
+}
+/* Style for the search icon */
+.search-icon {
+    position: absolute;
+    top: 49%;
+    left: 4%; /* Adjust position as needed */
+    transform: translateY(-50%);
+    color: #999;
+}
+.allBlogsPageBodyText{
+    font-family: "Outfit";
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0em;
+    text-align: left;
+}
+.lg-color{
+    color: #6C6B80;
+}
+.dropbtn {
+  height: 20px;
+  width: fit-content;
+}
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0px;
+  top: 25px;
+  background-color: #f9f9f9;
+  min-width: 100px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  font-family: "Outfit";
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0em;
+  text-align: left;
+}
+.dropdown-content a:hover {background-color: #EEF2FF;}
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+.dropdown:hover .dropbtn {
+  background-color: lightgray;
+}
+
+
+/* table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td,.draft,.sheduled,.published{
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-family: "Outfit";
+    line-height: 18px;
+    font-size: 16px;
+    letter-spacing: 0em;
+    height: 55px;
+    padding: 13px 5px 13px 5px;
+    font-weight: 300;
+}
+th {
+    font-weight: 500;
+    color: gray;
+    background-color: #f2f2f28d;
+    border-bottom: 2px solid #EDEDF0;
+}
+.title{ 
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+}
+.titleLink{
+    color: #4F46E5;
+    text-decoration: none;
+    border: none;
+    font-family: "Outfit";
+    line-height: 18px;
+    font-size: 16px;
+    letter-spacing: 0em;
+    font-weight: 300;
+}
+.titleLink:hover{
+    color: red;
+}
+.status > span{
+    border: none;
+    padding: 2px;
+    padding: 4px 8px 4px 8px;
+    gap: 2px;
+    border-radius: 4px; 
+    cursor: pointer;  
+}
+.draft{
+    color: #D97706;
+    background-color:#FFFBEB;
+
+}
+.sheduled{
+    color: #2563EB;
+    background-color:#EFF6FF;
+}
+.published{
+    color: #059669;
+    background-color:#ECFDF5;
+}
+.editDeleteHover{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color:#E1E1E8;
+    width: 26px;
+    height: 26px;
+    padding: 5px;   
+    border-radius: 4px;     
+}
+.editDeleteHover>span{
+    margin-bottom: 11px;
+    color: #201F37;
+    font-size:medium;
+}
+.delete{
+    color: #DC2626 !important;
+}
+
+/* page loader */
+/* Page loader styles */
+.loader-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.loader {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    /* Spin animation */
+}
+
+/* Spin animation */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.hide{
+    display: none !important;
+}
+.icon{
+    cursor: pointer;
+}
+.notVisible{
+    visibility: hidden;
+}
+
+.ql-editor strong{
+     font-weight:bold;
+}
+
+.ql-editor em{
+    font-style: italic;
+}
+.non-clickable {
+    color: black;
+    pointer-events: none;
+    cursor: default; /* Optionally, to change the cursor appearance */
+}

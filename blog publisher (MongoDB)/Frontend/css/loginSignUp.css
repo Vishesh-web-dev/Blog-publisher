@@ -1,0 +1,139 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container{
+    display: flex;
+    flex-direction: column;
+    max-width: 720px;
+    min-height: 583px;
+    border: 0px 0px 1px 0px;
+    gap: 64px;
+}
+.header{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-width: 359px;
+    min-height: 48px;
+    gap: 4px;
+}
+.heading{
+    font-family: "Poppins";
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 48px;
+    letter-spacing: 0px;
+    color: #11174D;
+}
+.container-body{
+    display: flex;
+    flex-direction: column;
+    max-width:720px;
+    padding: 32px;
+    gap: 32px;
+    border: 1px solid #E5E7EB;
+}
+.formText{
+    font-size: 28px;
+    font-weight: 510;
+    line-height: 35px;
+    letter-spacing: 0em;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    text-align: left;
+    color: #111111;
+}
+#signUpForm, #loginForm{
+    display: flex;
+    flex-direction: column;
+    min-width: 656px;
+    /* min-width: 356px; */
+    min-height: 243px;
+    gap: 8px;
+}
+#signUpForm label,#loginForm label{
+    font-size: 16px;
+    font-family: "Outfit" !important;
+    font-weight: 300;
+    line-height: 21px;
+    letter-spacing: 0em;
+    text-align: left;
+    font-weight: 300;
+}
+
+#signUpForm label span, #loginForm label span{
+    color: red;
+}
+#signUpForm input,#loginForm input{
+    height: 41px;
+    border-radius: 4px;
+    border: 1px;
+    gap: 6px;
+    padding: 10px 16px;
+    margin-bottom: 12px;
+    border: 1px solid #D1D5DB;
+}
+.subscribe{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+#subscribeText{
+    font-size: 500px;
+    color: #6B7280;
+    font-weight: 400 !important;
+}
+#subscribeCheckBox{
+    margin: 0 !important;
+    width: 16px;
+    height: 16px;
+}
+.privacy{
+    font-family: "Outfit";
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    letter-spacing: 0em;
+    text-align: left;
+    color: #6B7280;
+}
+.link{
+    font-size: 13px;
+    font-weight: 200;
+    line-height: 21px;
+    letter-spacing: 0em;
+    text-decoration: underline;
+    color: blue;
+    cursor: pointer;
+}
+#btn{
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    width: max-content;
+    height: max-content;
+    padding: 7px 20px 7px 20px !important;
+    gap: 8px;
+    background-color: #4F46E5;
+    color: white;
+    cursor: pointer;
+}
+#btn:hover{
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+.account{
+    font-size: 16px;
+}
